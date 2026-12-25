@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net https://api.pwnedpasswords.com; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Password Strength Analyzer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Password strength analyzer</h1>
+    <p>Analysis happens in your browser. Your password is not uploaded or stored.</p>
+    <p id="engine" role="status">Loading the Python engine. Basic checks work meanwhile.</p>
+  </header>
+
+  <section class="wide">
+    <label for="pw">Password to test</label>
+    <div class="row">
+      <input id="pw" type="password" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="toggle" type="button">Show</button>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <div class="row">
+      <button id="gen" type="button">Generate passphrase</button>
+      <button id="weak" type="button">Generate sample weak password</button>
+      <button id="strong" type="button">Generate sample strong password</button>
+    </div>
+    <p id="note" role="status"></p>
+    <meter id="meter" min="0" max="100" low="40" high="70" optimum="100" value="0" aria-label="Strength score"></meter>
+    <p><strong id="rating">Waiting for input</strong> <span id="score"></span></p>
+  </section>
+
+  <section><h2>Checklist</h2><ul id="checks"></ul></section>
+  <section><h2>Time to crack (average)</h2><dl id="crack"></dl><h2>Details</h2><dl id="metrics"></dl></section>
+  <section class="wide"><h2>How to improve it</h2><ul id="tips"></ul></section>
+
+  <section class="wide">
+    <label><input id="hibp" type="checkbox"> Check known breaches with Have I Been Pwned</label>
+    <p>Off by default. When on, the first 5 characters of the password’s SHA-1 hash are sent to api.pwnedpasswords.com. The password and full hash stay here; the service can still see your IP address.</p>
+    <p id="breach" role="status"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
